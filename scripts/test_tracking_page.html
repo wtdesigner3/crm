@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acme Marketing Live Test Property</title>
+  <!-- CRM Website Intelligence Tracking SDK -->
+  <script src="http://localhost:3000/api/tracking/sdk.js" data-site-key="site_live_e1b87092e2e3" async></script>
+</head>
+<body style="font-family: sans-serif; padding: 40px;">
+  <h1>Acme Marketing Test Property</h1>
+  <p>Static page verifying CRM tracking SDK telemetry capture.</p>
+  <button id="navBtn" onclick="history.pushState({}, 'Pricing', '/pricing?utm_source=newsletter&utm_medium=email')">
+    Go to Pricing (SPA Route Change)
+  </button>
+</body>
+</html>

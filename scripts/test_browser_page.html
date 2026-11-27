@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acme Marketing — Real Browser Live Test</title>
+  <script>
+    try {
+      localStorage.removeItem('crm_optout');
+      document.cookie = 'crm_optout=; max-age=0; path=/;';
+    } catch(e) {}
+  </script>
+  <!-- Real CRM Website Intelligence Tracking SDK from port 3000 -->
+  <script src="http://localhost:3000/api/tracking/sdk.js?v=phase13b_v3" data-site-key="site_live_browser_real_8080" async></script>
+</head>
+<body style="font-family: system-ui, -apple-system, sans-serif; padding: 40px; background: #0f172a; color: #f8fafc;">
+  <div style="max-width: 600px; margin: 0 auto; background: #1e293b; padding: 32px; border-radius: 12px; border: 1px solid #334155;">
+    <h1 style="margin-top: 0; color: #38bdf8;">Acme Marketing Live Property</h1>
+    <p style="color: #94a3b8;">This page is loaded in a real Chromium browser on port 8080. The tracking script is embedded from <code>http://localhost:3000/api/tracking/sdk.js</code>.</p>
+
+    <div style="margin: 24px 0; display: flex; flex-direction: column; gap: 12px;">
+      <button id="btnFeatures" style="padding: 12px 20px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;"
+              onclick="history.pushState({}, 'Features', '/features'); document.getElementById('status').innerText = 'Navigated to /features';">
+        Simulate SPA Route to /features
+      </button>
+
+      <button id="btnPricing" style="padding: 12px 20px; background: #059669; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;"
+              onclick="history.pushState({}, 'Pricing', '/pricing?utm_source=twitter&utm_medium=social'); document.getElementById('status').innerText = 'Navigated to /pricing';">
+        Simulate SPA Route to /pricing
+      </button>
+    </div>
+
+    <p id="status" style="padding: 12px; background: #0f172a; border-radius: 6px; border: 1px solid #334155; font-family: monospace; color: #a7f3d0;">
+      Page loaded at root.
+    </p>
+
+    <div id="storageDebug" style="margin-top: 12px; padding: 12px; background: #090d16; border-radius: 6px; font-family: monospace; font-size: 12px; color: #38bdf8;">
+      Inspecting storage...
+    </div>
+
+    <p style="font-size: 13px; color: #64748b; margin-top: 20px;">
+      <a href="/test_optout_page.html" id="linkOptOut" style="color: #38bdf8;">Go to Opt-Out Test Page &rarr;</a>
+    </p>
+  </div>
+
+  <script>
+    setInterval(function() {
+      var vid = localStorage.getItem('_crm_vid');
+      var sid = sessionStorage.getItem('_crm_sid');
+      document.getElementById('storageDebug').innerText = 'Visitor ID: ' + (vid || 'pending') + ' | Session ID: ' + (sid || 'pending');
+    }, 500);
+  </script>
+</body>
+</html>

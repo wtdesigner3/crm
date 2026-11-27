@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acme Marketing — Opt-Out Test Page</title>
+  <!-- Set Opt-Out Signal BEFORE SDK loads -->
+  <script>
+    window.__crmTrackingOptOut = true;
+    console.log('[Test Page] Set window.__crmTrackingOptOut = true');
+  </script>
+  <!-- Real CRM Website Intelligence Tracking SDK from port 3000 -->
+  <script src="http://localhost:3000/api/tracking/sdk.js" data-site-key="site_live_optout_test_8080" async></script>
+</head>
+<body style="font-family: system-ui, -apple-system, sans-serif; padding: 40px; background: #0f172a; color: #f8fafc;">
+  <div style="max-width: 600px; margin: 0 auto; background: #1e293b; padding: 32px; border-radius: 12px; border: 1px solid #334155;">
+    <h1 style="margin-top: 0; color: #f43f5e;">Opt-Out Verification Property</h1>
+    <p style="color: #94a3b8;">This page has <code>window.__crmTrackingOptOut = true</code> set before the SDK script runs.</p>
+    <p id="optoutStatus" style="padding: 12px; background: #0f172a; border-radius: 6px; border: 1px solid #334155; font-family: monospace; color: #fecdd3;">
+      Opt-out active. Telemetry must be completely blocked.
+    </p>
+    <button id="btnOptOutNav" style="padding: 12px 20px; background: #475569; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;"
+            onclick="history.pushState({}, 'Secret', '/optout-secret-page'); document.getElementById('optoutStatus').innerText = 'Navigated while opted out';">
+      Attempt Navigation while Opted Out
+    </button>
+  </div>
+</body>
+</html>

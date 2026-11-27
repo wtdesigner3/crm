@@ -1,0 +1,75 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing & temporary test fixtures
+/coverage
+original
+tests/fixtures/*.txt
+tests/fixtures/*.bin
+tests/fixtures/*_limit*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc & OS
+.DS_Store
+Thumbs.db
+*.pem
+*.log
+*.xlsx
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (never commit real secrets)
+.env
+.env*
+.env*.local
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local uploads, rollbacks, scratch & legacy leftovers
+/public/uploads/
+/scratch/
+/scripts/rollbacks/
+scratch_*.js
+AGENTS.md
+CLAUDE.md
+PHASE_13A_IMPLEMENTATION_PLAN.md
+mongodb_backend_guide.md
+seo_audit_and_api_blueprint.md
+WhatsApp Image*
+check-models.js
+fix_alignment.js
+e2e_report.json
+mobile_pagespeed.json
+ps_mobile.json
+models.json
+test-cloudinary.js
+test-cloudinary-config.js
+seed-about.js
+seedContact.mjs
+seedSuperAdmin.mjs
+seed_works.mjs
